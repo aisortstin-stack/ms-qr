@@ -1,0 +1,70 @@
+# Todo lo que cambia entre tu compu y la nube se lee de variables de entorno (guia de nube de EventoITCH).
+# - En tu compu: los valores salen de local.properties (en la raiz del micro, NO se sube a GitHub).
+# - En la nube: se ponen en el panel del proveedor (Railway, Clever Cloud o Render).
+# Aqui no va ninguna contrasena ni llave.
+
+server:
+  port: ${PORT:8088}
+
+spring:
+  application:
+    name: ms-qr
+  config:
+    import: optional:file:./local.properties
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: ${SHOW_SQL:false}
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  # Crea las tablas en una base nueva (db/migration). En una base que ya tiene las tablas
+  # solo marca la version 1 como hecha y no toca nada.
+  flyway:
+    enabled: ${FLYWAY_ENABLED:true}
+    baseline-on-migrate: true
+    baseline-version: 1
+
+eureka:
+  client:
+    enabled: ${EUREKA_ENABLED:false}
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: ${EUREKA_PREFER_IP:true}
+    hostname: ${EUREKA_HOSTNAME:${spring.cloud.client.hostname}}
+    non-secure-port-enabled: ${EUREKA_HTTP:true}
+    secure-port-enabled: ${EUREKA_HTTPS:false}
+    secure-port: 443
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+jwt:
+  secret: ${JWT_SECRET}
+
+auth:
+  url: ${AUTH_URL:http://localhost:8082}
+  validar-sesion: ${AUTH_VALIDAR_SESION:true}
+
+dos-pasos:
+  obligatorio: ${DOS_PASOS_OBLIGATORIO:ADMINISTRADOR,ORGANIZADOR}
+
+cors:
+  origenes: ${CORS_ORIGENES:http://localhost:5173,http://127.0.0.1:5173,https://eventoitch-front.vercel.app}
+
+# ms-agenda (de David). En la nube: https://eventoitch-ms-agenda.onrender.com
+# Si se deja vacia, se busca "ms-agenda" en Eureka.
+agenda:
+  url: ${AGENDA_URL:}
+
+# Llave para firmar los codigos QR (distinta de JWT_SECRET, 32+ caracteres)
+qr:
+  hmac-secret: ${QR_HMAC_SECRET}
