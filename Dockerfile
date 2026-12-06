@@ -12,5 +12,7 @@ WORKDIR /app
 COPY --from=build /app/target/ms-qr-*.jar app.jar
 EXPOSE 8088
 ENV TZ=America/Mexico_City
+# Arranque mas rapido: solo el compilador JIT basico (menos CPU al iniciar en el plan gratis)
+ENV JAVA_TOOL_OPTIONS="-XX:TieredStopAtLevel=1"
 # Render pone el puerto en PORT; application.yml lo lee con server.port=${PORT:8088}
 ENTRYPOINT ["java", "-jar", "app.jar"]
