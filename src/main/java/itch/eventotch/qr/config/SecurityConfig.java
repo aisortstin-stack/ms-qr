@@ -46,7 +46,7 @@ public class SecurityConfig {
 						.requestMatchers("/actuator/health", "/actuator/health/**", "/error").permitAll()
 						.requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/v1/qr/generar/**")
-						.hasAnyRole("ESTUDIANTE", "ORGANIZADOR", "ADMINISTRADOR")
+						.hasAnyRole("ESTUDIANTE", "DOCENTE", "INVITADO", "ORGANIZADOR", "ADMINISTRADOR")
 						.requestMatchers(HttpMethod.POST, "/api/v1/qr/verificar")
 						.hasAnyRole("ORGANIZADOR", "ADMINISTRADOR")
 						.requestMatchers(HttpMethod.GET, "/api/v1/qr/**").authenticated()
