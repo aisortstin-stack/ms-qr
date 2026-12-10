@@ -34,3 +34,4 @@ build/
 
 ### Secretos locales (nunca a GitHub) ###
 local.properties
+.env
